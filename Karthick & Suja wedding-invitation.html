@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suja & Karthick Raj – Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600;700&family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #1a0933;
+    --mid: #2d1154;
+    --purple: #4a1c7a;
+    --lavender: #9b59d0;
+    --lilac: #c89de8;
+    --blush: #e8d5f8;
+    --gold: #d4af6a;
+    --gold-light: #f0d9a0;
+    --white: #fff8ff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── PARTICLES ── */
+  #particles {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+  @keyframes float {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    5%   { opacity: 1; }
+    95%  { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+  .star {
+    position: absolute;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50%       { opacity: 0.8; transform: scale(1.4); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(26,9,51,0.95), transparent);
+  }
+  .nav-mono {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--lilac);
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(200,157,232,0.6);
+  }
+  .nav-date {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 100px 28px 60px;
+  }
+
+  /* ── DECORATIVE DIVIDER ── */
+  .divider {
+    display: flex; align-items: center; gap: 14px;
+    margin: 20px 0;
+    width: 100%;
+    max-width: 320px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider span {
+    color: var(--gold);
+    font-size: 0.9rem;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    background: radial-gradient(ellipse at 50% 30%, rgba(74,28,122,0.8) 0%, transparent 70%);
+  }
+  .hero-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 6px;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--lilac);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+  .hero-ref {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+  .hero-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(4.5rem, 18vw, 7rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--lilac), var(--gold-light), var(--lilac));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(200,157,232,0.4));
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.9s forwards, shimmer 4s ease-in-out 2s infinite;
+    background-size: 200%;
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50%       { background-position: 100% 50%; }
+  }
+  .hero-ampersand {
+    display: block;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+  .hero-tagline {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 6px;
+    color: var(--lilac);
+    margin-top: 28px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.3s forwards;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.5rem;
+    letter-spacing: 5px;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeUp 1s ease 2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50%       { opacity: 1; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── COUPLE ── */
+  #couple {
+    background: radial-gradient(ellipse at 50% 60%, rgba(74,28,122,0.5) 0%, transparent 70%);
+  }
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 6px;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .couple-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.4rem, 10vw, 4rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    text-shadow: 0 0 40px rgba(200,157,232,0.3);
+  }
+  .couple-amp {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 12vw, 5rem);
+    background: linear-gradient(135deg, var(--lavender), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    line-height: 1;
+    margin: 4px 0;
+  }
+  .couple-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 5px;
+    color: var(--lilac);
+    margin-top: 20px;
+  }
+
+  /* ── DATE ── */
+  #date-section {
+    background: linear-gradient(180deg, var(--deep) 0%, rgba(45,17,84,0.8) 50%, var(--deep) 100%);
+  }
+  .date-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,157,232,0.2);
+    border-radius: 24px;
+    padding: 44px 32px;
+    width: 100%; max-width: 340px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+    margin-top: 20px;
+  }
+  .date-row {
+    margin: 20px 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(200,157,232,0.12);
+  }
+  .date-row:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .date-key {
+    font-family: 'Cinzel', serif;
+    font-size: 0.5rem;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .date-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .date-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 300;
+    color: var(--lilac);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+  .countdown {
+    display: flex; gap: 16px;
+    justify-content: center;
+    margin-top: 36px;
+  }
+  .cd-box {
+    text-align: center;
+    background: rgba(74,28,122,0.4);
+    border: 1px solid rgba(200,157,232,0.2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    min-width: 62px;
+  }
+  .cd-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .cd-lbl {
+    font-family: 'Cinzel', serif;
+    font-size: 0.4rem;
+    letter-spacing: 3px;
+    color: var(--lilac);
+    margin-top: 4px;
+  }
+
+  /* ── VENUE ── */
+  #venue { background: radial-gradient(ellipse at 30% 50%, rgba(74,28,122,0.4) 0%, transparent 60%); }
+  .venue-card {
+    background: linear-gradient(135deg, rgba(74,28,122,0.3), rgba(45,17,84,0.5));
+    border: 1px solid rgba(212,175,106,0.3);
+    border-radius: 24px;
+    padding: 40px 28px;
+    width: 100%; max-width: 340px;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,175,106,0.1);
+  }
+  .venue-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at top, rgba(212,175,106,0.08), transparent 60%);
+  }
+  .venue-icon {
+    font-size: 2.4rem;
+    margin-bottom: 16px;
+  }
+  .venue-type {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .venue-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .venue-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+  .venue-addr {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: var(--lilac);
+    line-height: 1.7;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── FAMILY ── */
+  #family { background: radial-gradient(ellipse at 70% 40%, rgba(74,28,122,0.4) 0%, transparent 60%); }
+  .family-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--blush);
+    max-width: 300px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+  .family-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(200,157,232,0.15);
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: 100%; max-width: 320px;
+    margin: 10px 0;
+  }
+  .family-role {
+    font-family: 'Cinzel', serif;
+    font-size: 0.5rem;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .family-mr {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: var(--lilac);
+    margin-bottom: 6px;
+    font-weight: 300;
+  }
+  .family-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .family-divider {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--gold);
+    margin: 16px 0;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: radial-gradient(ellipse at 50% 80%, rgba(74,28,122,0.5) 0%, transparent 60%);
+  }
+  .contact-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,157,232,0.2);
+    border-radius: 20px;
+    padding: 32px 28px;
+    width: 100%; max-width: 320px;
+    margin: 20px 0;
+  }
+  .contact-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.5rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  .contact-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--white);
+    margin: 6px 0;
+  }
+  .closing-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--lilac);
+    max-width: 300px;
+    line-height: 1.7;
+    margin: 30px 0 8px;
+  }
+  .closing-highlight {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .closing-ref {
+    font-family: 'Cinzel', serif;
+    font-size: 0.5rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 30px;
+  }
+  .blessing {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, var(--lilac), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-top: 20px;
+  }
+  .footer-names {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    color: var(--lilac);
+    margin-top: 8px;
+  }
+  .footer-bottom {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 3px;
+    color: rgba(200,157,232,0.3);
+    margin-top: 40px;
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Glowing ring decoration */
+  .ring-deco {
+    width: 90px; height: 90px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .ring-deco svg { width: 100%; height: 100%; }
+
+  /* Gold ornament */
+  .ornament {
+    font-size: 1.2rem;
+    color: var(--gold);
+    opacity: 0.6;
+    margin: 8px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Particle canvas -->
+<div id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-mono">S&K</div>
+  <div class="nav-date">17 · 05 · 2026</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-label">✦ In the Name of Jesus Christ ✦</p>
+
+  <p class="hero-verse">"What God has joined together, let no one separate."</p>
+  <p class="hero-ref">— Mark 10:9</p>
+
+  <div class="hero-names">
+    Suja
+    <span class="hero-ampersand">&</span>
+    Karthick
+  </div>
+
+  <p class="hero-tagline">— Written by God · Lived by Us —</p>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    SCROLL DOWN
+  </div>
+</section>
+
+<!-- COUPLE -->
+<section id="couple">
+  <p class="section-label reveal">✦ THE COUPLE ✦</p>
+  <div class="divider reveal"><span>♡</span></div>
+
+  <div class="couple-name reveal">SUJA</div>
+  <span class="couple-amp reveal">&</span>
+  <div class="couple-name reveal">KARTHICK RAJ</div>
+
+  <div class="divider reveal"><span>♡</span></div>
+  <p class="couple-sub reveal">— TWO SOULS · ONE DIVINE PROMISE —</p>
+</section>
+
+<!-- DATE -->
+<section id="date-section">
+  <p class="section-label reveal">✦ SAVE THE DATE ✦</p>
+  <p style="font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--lilac);margin-bottom:4px;" class="reveal">When We Say "I Do"</p>
+
+  <div class="date-card reveal">
+    <div class="date-row">
+      <p class="date-key">DAY</p>
+      <p class="date-val">Sunday</p>
+    </div>
+    <div class="date-row">
+      <p class="date-key">DATE</p>
+      <p class="date-val">17 May</p>
+      <p class="date-sub">Two Thousand & Twenty Six</p>
+    </div>
+    <div class="date-row">
+      <p class="date-key">TIME</p>
+      <p class="date-val">7:00 PM</p>
+      <p class="date-sub">In the Evening · Onwards</p>
+    </div>
+  </div>
+
+  <div class="countdown reveal" id="countdown">
+    <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-lbl">DAYS</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-hrs">--</div><div class="cd-lbl">HRS</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-min">--</div><div class="cd-lbl">MIN</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-sec">--</div><div class="cd-lbl">SEC</div></div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section id="venue">
+  <p class="section-label reveal">✦ THE VENUE ✦</p>
+  <div class="divider reveal"><span>♡</span></div>
+
+  <div class="venue-card reveal">
+    <div class="venue-icon">💍</div>
+    <div class="venue-type">Wedding Ceremony</div>
+    <p class="venue-name">Illathu Pillaimar Vaira Vizha<br>Marriage Hall</p>
+    <p class="venue-time">7:00 PM Onwards</p>
+    <p class="venue-addr">Near Arappalayam Cross Road,<br>Madurai – 625016,<br>Tamil Nadu</p>
+  </div>
+
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--lilac);margin-top:28px;max-width:280px;line-height:1.6;" class="reveal">
+    "He who finds a wife finds a good thing and obtains favour from the Lord."<br>
+    <span style="font-family:'Cinzel',serif;font-size:0.5rem;letter-spacing:4px;color:var(--gold);font-style:normal;">— PROVERBS 18:22</span>
+  </p>
+</section>
+
+<!-- FAMILY -->
+<section id="family">
+  <p class="section-label reveal">✦ TWO FAMILIES · ONE LOVE ✦</p>
+
+  <p class="family-intro reveal">
+    Marriage is not just the union of two people —<br>
+    it is the joining of <em style="color:var(--gold);">two beautiful families.</em>
+  </p>
+  <p style="font-family:'Montserrat',sans-serif;font-size:0.7rem;letter-spacing:2px;color:var(--lilac);margin-bottom:20px;" class="reveal">
+    Together with our families, we warmly welcome you
+  </p>
+
+  <div class="family-card reveal">
+    <p class="family-role">GROOM'S FAMILY</p>
+    <p class="family-mr">MR. & MRS.</p>
+    <p class="family-names">R. Kumaravel & K. Jaya</p>
+  </div>
+
+  <div class="family-divider">❧</div>
+
+  <div class="family-card reveal">
+    <p class="family-role">BRIDE'S FAMILY</p>
+    <p class="family-mr">MR. & MRS.</p>
+    <p class="family-names">P. Karuppaya & K. Rajathiyammal</p>
+  </div>
+</section>
+
+<!-- CONTACT & CLOSING -->
+<section id="contact">
+  <p style="font-family:'Dancing Script',cursive;font-size:2.6rem;background:linear-gradient(135deg,var(--lilac),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" class="reveal">
+    See you there!
+  </p>
+  <p class="footer-names reveal">SUJA & KARTHICK RAJ</p>
+
+  <div class="contact-card reveal">
+    <p class="contact-label">FOR VENUE DIRECTIONS, FEEL FREE TO CONTACT:</p>
+    <p class="contact-num">+91 96987 40610</p>
+    <p class="contact-num">+91 81481 45839</p>
+  </div>
+
+  <div class="divider reveal" style="max-width:200px;margin-top:30px;"><span>✦</span></div>
+
+  <p class="closing-quote reveal">
+    "And now these three remain:<br>
+    <span class="closing-highlight">faith, hope & love.</span><br>
+    But the greatest of these is love."
+  </p>
+  <p class="closing-ref reveal">— 1 Corinthians 13:13</p>
+
+  <p class="blessing reveal">Your presence is our greatest blessing</p>
+
+  <p class="footer-bottom reveal">♡ WITH LOVE · SUJA & KARTHICK RAJ · 17.05.2026 ♡</p>
+</section>
+
+<script>
+  /* ── PARTICLES ── */
+  const container = document.getElementById('particles');
+  const hearts = ['♡','♡','✦','✧','❧','✿','·'];
+  for (let i = 0; i < 38; i++) {
+    const el = document.createElement('div');
+    el.style.cssText = `
+      position:absolute;
+      left:${Math.random()*100}%;
+      font-size:${6+Math.random()*14}px;
+      color:rgba(${Math.random()>.5?'200,157,232':'212,175,106'},${0.15+Math.random()*0.3});
+      animation:float ${12+Math.random()*18}s linear ${Math.random()*20}s infinite;
+      pointer-events:none;
+    `;
+    el.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    container.appendChild(el);
+  }
+
+  /* ── COUNTDOWN ── */
+  function updateCountdown() {
+    const wedding = new Date('2026-05-17T19:00:00');
+    const now = new Date();
+    const diff = wedding - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hrs').textContent = '0';
+      document.getElementById('cd-min').textContent = '0';
+      document.getElementById('cd-sec').textContent = '0';
+      return;
+    }
+    document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
+    document.getElementById('cd-hrs').textContent  = Math.floor((diff % 86400000) / 3600000);
+    document.getElementById('cd-min').textContent  = Math.floor((diff % 3600000) / 60000);
+    document.getElementById('cd-sec').textContent  = Math.floor((diff % 60000) / 1000);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ── SCROLL REVEAL ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
